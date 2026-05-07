@@ -1,0 +1,195 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* FONDO GENERAL */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CONTENEDOR */
+.container {
+  text-align: center;
+  width: 95%;
+  max-width: 420px;
+}
+
+/* TEXTO */
+h2 {
+  color: white;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* IMAGEN */
+img {
+  width: 240px;
+  margin: 15px 0;
+  border-radius: 20px;
+}
+
+/* BOTÓN */
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 30px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 18px;
+  width: 90%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: transform 0.2s, background 0.3s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* OCULTO */
+.hidden {
+  display: none;
+}
+
+/* 💖 OVERLAY PANTALLA COMPLETA */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 154, 158, 0.97);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: slideUp 0.8s ease;
+  z-index: 999;
+}
+
+/* 💌 SOBRE GRANDE */
+.envelope {
+  position: relative;
+  width: 350px;
+  height: 220px;
+  margin-bottom: 20px;
+  background: #ff4d6d;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* TAPA */
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff758f;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transition: transform 0.6s ease;
+  transform-origin: top;
+  z-index: 2;
+}
+
+/* CARTA */
+.letter {
+  position: absolute;
+  width: 92%;
+  height: 92%;
+  background: white;
+  top: 100%;
+  left: 4%;
+  border-radius: 20px;
+  padding: 20px;
+  font-size: 17px;
+  text-align: center;
+  transition: top 0.6s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* TEXTO INTERNO */
+.letter h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.letter p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ABRIR SOBRE */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  top: 4%;
+}
+
+/* 💥 REBOTE AL ABRIR */
+.envelope.open {
+  animation: bounce 0.5s;
+}
+
+/* 💖 CORAZONES */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: floatUp linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: red;
+  position: absolute;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: -10px;
+  top: 0;
+}
+
+/* ANIMACIONES */
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh) rotate(45deg);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
